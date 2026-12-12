@@ -104,3 +104,12 @@
   background: #A66B4F;
   transform: translateY(-3px);
 }
+@media (max-width: 768px) {
+  .cart-drawer {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+}

@@ -4,8 +4,16 @@ const WHATSAPP_NUMBER = "918486217988";
 
 // Replace these starter products, prices and image URLs with your real CBP catalogue.
 const products = [
-  {id:1,name:"StarFish Tray",category:"Trays",price:199,tag:"Best Seller",description:"A little coastal-inspired charm to brighten up your space.",images:["image/Starfish.jpeg","image/Starfish1.jpeg"]},
-  {id:2,name:"Fluted Concrete Lidded Jar",category:"Jars",price:199,tag:"Minimal Elegance",description:"A timeless concrete jar with elegant fluted details, perfect for adding a touch of charm to your space.",images:["image/Bigjar1.jpeg","image/Bigjar2.jpeg"]},
+{
+  id:1,
+  name:"Starfish Tray",
+  category:"Trays",
+  price:199,
+  tag:"Best Seller",
+  description:"Handmade starfish decorative tray, perfect for coastal-inspired home decor, gifting and styling your space.",
+  images:["image/Starfish.jpeg","image/Starfish1.jpeg"],
+  alt:"Handmade starfish-shaped decorative tray by Cast By Prisita"
+},  {id:2,name:"Fluted Concrete Lidded Jar",category:"Jars",price:199,tag:"Minimal Elegance",description:"A timeless concrete jar with elegant fluted details, perfect for adding a touch of charm to your space.",images:["image/Bigjar1.jpeg","image/Bigjar2.jpeg"]},
   {id:3,name:"Ginkgo Leaf Tray",category:"Trays",price:249,tag:"Handmade",description:"A little nature-inspired accent for your space.",images:["image/Gingko-tray1.jpeg","image/Gingko-tray2.jpeg","image/Gingko-tray3.jpeg"]},
   {id:4,name:"Braided Candle Holder Pack of 2",category:"Candle holders",price:199,tag:"Artisanal Touch",description:"A beautifully braided design that brings a unique handmade charm to your space.",images:["image/ribbed.jpeg","image/ribbed1.jpeg","image/ribbed2.jpeg"]},
   {id:5,name:"Bubble Coaster",category:"Coasters",price:179,tag:"Minimal detail",description:"A playful handmade detail for your table.",images:["image/Bubblecoaster.jpeg","image/Bubblecoaster1.jpeg"]},
@@ -106,12 +114,12 @@ function renderProducts(){
 
   productGrid.innerHTML = visible.map(p => {
     const photos = p.images || [p.image];
+    const imageAlt = p.alt || (p.name + " handmade by Cast By Prisita");
 
     return `
       <article class="product-card">
         <div class="product-image">
-          <img src="${photos[0]}" alt="${p.name}" loading="lazy">
-          <span class="product-tag">${p.tag}</span>
+<img src="${photos[0]}" alt="${imageAlt}" loading="lazy">         <span class="product-tag">${p.tag}</span>
           ${photos.length > 1 ? `
             <button class="gallery-next" type="button">❯</button>
             <span class="gallery-count">1 / ${photos.length}</span>
